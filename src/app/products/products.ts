@@ -1,17 +1,46 @@
-import { Component } from '@angular/core';
-import { NgFor } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { ProductService } from '../services/product.service';
+import { NgFor, CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-products',
-  standalone: true,           // C'est mieux de le mettre en haut pour la lisibilité
+  standalone: true,
+  imports: [NgFor, CommonModule],
   templateUrl: './products.html',
-  styleUrl: './products.css',
-  imports: [NgFor]            // Garde uniquement cette ligne (supprime l'autre imports: [])
+  styleUrl: './products.css'
 })
-export class Products {
-  products = [
-    {id : 1, name : "Computer", price : 2300, selected : true},
-    {id : 2, name : "Printer", price : 1200, selected : false},
-    {id : 3, name : "Smart Phone", price : 1100, selected : true}
-  ];
+export class Products implements OnInit {
+  products: any; // On pourrait mettre any[] pour être plus précis
+
+  constructor(private productService: ProductService) {}
+
+  ngOnInit(): void {
+    this.getAllProducts();
+  }
+
+  getAllProducts(): void {
+
+    this.productService.getAllProducts().subscribe({
+      next: (resp: any) => {
+        this.products = resp;
+      },
+      error: (err: any) => {
+        console.log(err);
+      }
+    });
+  }
+
+  handleDelete(product: any): void {
+    let v = confirm('Êtes-vous sûre de vouloir supprimer ?');
+    if (v) {
+      this.productService.deleteProduct(product).subscribe({
+        next: (value: any) => {
+          this.getAllProducts();
+        },
+        error: (err: any) => {
+          console.log(err);
+        }
+      });
+    }
+  }
 }
