@@ -1,4 +1,4 @@
-<img width="649" height="727" alt="angular6" src="https://github.com/user-attachments/assets/ceee190c-8ad4-4b7a-a0a4-347d50e2aaa1" /># Rapport de TP : Gestion de Produits avec Angular
+ Rapport de TP : Gestion de Produits avec Angular
 
 ## 1. Installation de l'environnement
 Installation de Node.js et Angular CLI pour préparer le terrain.
